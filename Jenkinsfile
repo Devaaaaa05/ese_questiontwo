@@ -26,14 +26,13 @@ pipeline {
         }
 
         stage('Deploy to Local Server') {
-            steps {
-
-                bat '''
-                mkdir C:\\webapp
-                xcopy build C:\\webapp /E /H /C /I /Y
-                '''
-            }
-        }
+    steps {
+        bat '''
+        if not exist C:\\webapp mkdir C:\\webapp
+        xcopy dist C:\\webapp /E /H /C /I /Y
+        '''
+    }
+}
 
     }
 }
